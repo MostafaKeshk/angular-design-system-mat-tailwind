@@ -1,0 +1,45 @@
+@mixin theme-overrides() {
+  .mat-mdc-button {
+    --mdc-text-button-container-shape: 40px;
+  }
+
+  .mat-mdc-outlined-button {
+    --mdc-outlined-button-container-shape: 40px;
+  }
+
+  .mat-mdc-raised-button,
+  .mat-mdc-unelevated-button {
+    --mdc-filled-button-container-shape: 40px;
+  }
+
+  .mat-mdc-button-base {
+    --mdc-protected-button-container-shape: 40px;
+  }
+
+  .btn-sm {
+    --mdc-filled-button-container-height: 32px;
+    --mdc-text-button-container-height: 32px;
+    --mdc-outlined-button-container-height: 32px;
+  }
+  .btn-lg {
+    --mdc-filled-button-container-height: 48px;
+    --mdc-text-button-container-height: 48px;
+    --mdc-outlined-button-container-height: 48px;
+  }
+
+  .mat-mdc-button .mat-icon,
+  .mat-mdc-raised-button .mat-icon,
+  .mat-mdc-outlined-button .mat-icon,
+  .mat-mdc-unelevated-button .mat-icon {
+    font-size: 20px;
+    margin-right: 8px; 
+  }
+
+  .mat-mdc-button .mat-icon:last-child,
+  .mat-mdc-raised-button .mat-icon:last-child,
+  .mat-mdc-outlined-button .mat-icon:last-child,
+  .mat-mdc-unelevated-button .mat-icon:last-child {
+    margin-right: 0;
+    margin-left: 8px;
+  }
+}

@@ -1,0 +1,5 @@
+@mixin theme-overrides() {
+  .mat-mdc-dialog-container {
+    --mdc-dialog-container-shape: 16px; 
+  }
+}

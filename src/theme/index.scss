@@ -1,0 +1,36 @@
+
+
+@use '@angular/material' as mat;
+@use 'sass:color';
+@use './tokens/typography' as type;
+@use './tokens/palettes'   as palette;
+
+// Components
+@use './components/button' as btn;
+@use './components/card'   as card;
+@use './components/input'  as input;
+@use './components/dialog' as dialog;
+
+
+@mixin theme() {
+  @include mat.core();
+
+  $theme: mat.define-light-theme((
+    color: (
+      primary: palette.$brand-primary,
+      accent:  palette.$brand-accent,
+      warn:    palette.$brand-warn,
+    ),
+    typography: type.$typography,
+    density: 0
+  ));
+
+
+  @include mat.all-component-themes($theme);
+  @include mat.typography-hierarchy(type.$typography);
+
+  @include btn.theme-overrides();
+  @include card.theme-overrides();
+  @include input.theme-overrides();
+  @include dialog.theme-overrides();
+}

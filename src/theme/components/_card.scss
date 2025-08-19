@@ -1,0 +1,6 @@
+@mixin theme-overrides() {
+  .mat-mdc-card {
+    --mdc-elevated-card-container-shape: 14px;  
+    --mdc-elevated-card-container-elevation: 2;  
+  }
+}

@@ -1,0 +1,93 @@
+@use 'sass:map';
+@use 'sass:color';
+@use 'sass:math'; 
+
+$primary: (
+  50:  #e1e7ef,
+  100: #b3c4d6,
+  200: #809bbd,
+  300: #4d719f,
+  400: #32598d,
+  500: #1e3a5f, // main
+  600: #1a3354,
+  700: #152a46,
+  800: #102037,
+  900: #0b1728
+);
+
+$accent: (
+  50:  #e0f7f9,
+  100: #b3eaef,
+  200: #80dce5,
+  300: #4dcdd8,
+  400: #26bfcf,
+  500: #00aebd, // main
+  600: #009aa8,
+  700: #00848f,
+  800: #006e76,
+  900: #004c4f
+);
+
+$warn: (
+  50:  #ffebee,
+  100: #ffcdd2,
+  200: #ef9a9a,
+  300: #e57373,
+  400: #ef5350,
+  500: #f44336, // main
+  600: #e53935,
+  700: #d32f2f,
+  800: #c62828,
+  900: #b71c1c
+);
+
+@function get($palette, $shade) {
+  @return map.get($palette, $shade);
+}
+
+@function _rgb-channels($c) {
+  @return #{color.red($c)} #{color.green($c)} #{color.blue($c)};
+}
+
+@function _auto-contrast($c) {
+  $yiq: math.div(
+    (color.red($c) * 299 + color.green($c) * 587 + color.blue($c) * 114),
+    1000
+  );
+  @return if($yiq >= 128, #000000, #ffffff);
+}
+
+:root {
+  $shades: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900;
+
+  // primary
+  @each $s in $shades {
+    $col: get($primary, $s);
+    --color-primary-#{$s}: #{_rgb-channels($col)};
+  }
+  --color-on-primary: #{_rgb-channels(_auto-contrast(get($primary, 500)))};
+
+  // accent
+  @each $s in $shades {
+    $col: get($accent, $s);
+    --color-accent-#{$s}: #{_rgb-channels($col)};
+  }
+  --color-on-accent: #{_rgb-channels(_auto-contrast(get($accent, 500)))};
+
+  // warn
+  @each $s in $shades {
+    $col: get($warn, $s);
+    --color-warn-#{$s}: #{_rgb-channels($col)};
+  }
+  --color-on-warn: #{_rgb-channels(_auto-contrast(get($warn, 500)))};
+
+  // a couple of semantic tokens
+  --color-surface: #{_rgb-channels(white)};
+  --color-on-surface: #{_rgb-channels(black)};
+  --radius-md: 12px;
+}
+
+
+$colors-primary: $primary;
+$colors-accent:  $accent;
+$colors-warn:    $warn;

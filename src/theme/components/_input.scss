@@ -1,0 +1,5 @@
+@mixin theme-overrides() {
+  .mat-mdc-form-field {
+    --mdc-outlined-text-field-container-shape: 12px;
+  }
+}
